@@ -5,19 +5,39 @@
 */
 
 const successMessage = document.getElementById("success-msg");
+const failMessage = document.getElementById("copy-fail-msg");
+let hideMessageTimer;
 
-function copyEmail() {
-  const myEmail = document.getElementById("email").innerText;
+function getContactEmail() {
+  return ["dev", "alexcurtisslep.com"].join("@");
+}
 
-  navigator.clipboard.writeText(myEmail).then(() => {
-    console.log("Copied to clipboard");
-  });
+function showMessage(el, ms) {
+  clearTimeout(hideMessageTimer);
+  successMessage.style.display = "none";
+  failMessage.style.display = "none";
+  el.style.display = "block";
+  if (ms) {
+    hideMessageTimer = setTimeout(() => {
+      el.style.display = "none";
+    }, ms);
+  }
+}
 
-  successMessage.style.display = "block";
+async function copyEmail() {
+  const email = getContactEmail();
 
-  setTimeout(() => {
-    successMessage.style.display = "none";
-  }, 2500);
+  try {
+    await navigator.clipboard.writeText(email);
+  } catch (err) {
+    console.warn("Could not copy email to clipboard", err);
+    failMessage.querySelector(".email-text").textContent = email;
+    showMessage(failMessage);
+    return false;
+  }
+
+  showMessage(successMessage, 2500);
+  return true;
 }
 
 (function ($) {

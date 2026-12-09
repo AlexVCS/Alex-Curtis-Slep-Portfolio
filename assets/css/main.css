@@ -185,9 +185,39 @@ html {
 .fa-envelope-square:hover {
   color: #e44d26; }
 
+#top button.copy-email {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit !important;
+  font: inherit;
+  line-height: inherit;
+  margin: 0;
+  max-width: none;
+  overflow: visible;
+  padding: 0;
+  position: static;
+  text-shadow: none;
+  vertical-align: baseline;
+  width: auto; }
+
+#top button.copy-email:focus-visible {
+  outline: 2px solid #43b3e0;
+  outline-offset: 4px; }
+
+@media screen and (max-width: 736px) {
+  br.wide-break {
+    display: none; } }
+
 #success-msg {
   display: none;
   color: #4BB543;
+  font-size: 20px; }
+
+#copy-fail-msg {
+  display: none;
+  color: #e44d26;
   font-size: 20px; }
 
 #novu-pr {
