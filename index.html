@@ -27,7 +27,6 @@
       <ul class="container">
         <li><a href="#top">About</a></li>
         <li><a href="#projects">Projects</a></li>
-        <p style="display: none" id="email">dev@alexcurtisslep.com</p>
       </ul>
     </nav>
     <!-- Home -->
@@ -44,9 +43,9 @@
               <h1>Bonjour! I'm <strong>Alex Curtis-Slep</strong>.</h1>
             </header>
             <p>
-              I'm a <strong>software engineer</strong>, who leverages
-              <strong>React</strong>, <strong>TypeScript</strong>,
-              <strong>JavaScript</strong>, <strong>Next.js</strong>,
+              I'm a <strong>software engineer</strong> who leverages
+              <strong>React</strong>, <strong>TypeScript</strong>,<br class="wide-break" />
+              <strong>Codex</strong>, <strong>Claude Code</strong>,
               and more to create amazing apps.
             </p>
             <span style="font-size: 4em">
@@ -54,29 +53,40 @@
                 href="https://x.com/AlexCurtisSlep"
                 target="_blank"
                 rel="noopener"
-                ><i class="fa-brands fa-square-x-twitter fa-xs"></i
+                aria-label="X"
+                ><i class="fa-brands fa-square-x-twitter fa-xs" aria-hidden="true"></i
               ></a>
               <a
                 href="https://bsky.app/profile/alexcurtisslep.bsky.social"
                 target="_blank"
                 rel="noopener"
-                ><i class="fa-brands fa-bluesky fa-xs"></i></a>
+                aria-label="Bluesky"
+                ><i class="fa-brands fa-bluesky fa-xs" aria-hidden="true"></i></a>
               <a
                 href="https://github.com/alexvcs"
                 target="_blank"
                 rel="noopener"
-                ><i class="fa-brands fa-github fa-xs"></i
+                aria-label="GitHub"
+                ><i class="fa-brands fa-github fa-xs" aria-hidden="true"></i
               ></a>
               <a
                 href="https://www.linkedin.com/in/alexcurtisslep/"
                 target="_blank"
                 rel="noopener"
-                ><i class="fa-brands fa-linkedin-in fa-xs"></i
+                aria-label="LinkedIn"
+                ><i class="fa-brands fa-linkedin-in fa-xs" aria-hidden="true"></i
               ></a>
-              <i onclick="copyEmail()" class="fas fa-envelope-square fa-xs"></i>
-              <div id="success-msg">
-                <i class="fa fa-check"></i>
-                Email successfully copied
+              <button type="button" class="copy-email" onclick="copyEmail()" aria-label="Copy email">
+                <i class="fas fa-envelope-square fa-xs" aria-hidden="true"></i>
+              </button>
+              <div role="status">
+                <div id="success-msg">
+                  <i class="fa fa-check" aria-hidden="true"></i>
+                  Email successfully copied
+                </div>
+                <div id="copy-fail-msg">
+                  Couldn't copy. Email: <span class="email-text"></span>
+                </div>
               </div>
             </span>
           </div>
@@ -184,8 +194,8 @@
               </p>
             </article>
           </div>
-         
-          
+
+
         </div>
         <!-- <footer> -->
           <a
@@ -206,6 +216,7 @@
     <script defer src="assets/js/breakpoints.min.js"></script>
     <script defer src="assets/js/util.js"></script>
     <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/webmcp.js"></script>
     <script defer src="https://kit.fontawesome.com/235311646e.js" crossorigin="anonymous"></script>
 
 <!-- Footer -->
