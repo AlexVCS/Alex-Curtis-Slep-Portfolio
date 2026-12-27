@@ -1,0 +1,39 @@
+/* Ten glyphs subset from Font Awesome Free 6.7.2. See ../fonts/fa-license.txt. */
+@font-face {
+  font-family: "Portfolio Brands";
+  src: url("../fonts/brands.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Portfolio Solid";
+  src: url("../fonts/solid.woff2") format("woff2");
+}
+
+.icon {
+  display: inline-block;
+  font: 1em/1 "Portfolio Brands";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.social .icon, .x {
+  font-size: 0.75em;
+  line-height: 0.08333em;
+  vertical-align: 0.125em;
+}
+
+.x::before { content: "\e61a"; }
+.bluesky::before { content: "\e671"; }
+.github::before { content: "\f09b"; }
+.linkedin-in::before { content: "\f0e1"; }
+.linkedin::before { content: "\f08c"; }
+
+.envelope, .check, .file, .phone, .laptop {
+  font-family: "Portfolio Solid";
+}
+
+.envelope::before { content: "\f199"; }
+.check::before { content: "\f00c"; }
+.file::before { content: "\f15b"; }
+.phone::before { content: "\f095"; }
+.laptop::before { content: "\f109"; }

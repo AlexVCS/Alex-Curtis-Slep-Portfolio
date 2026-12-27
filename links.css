@@ -1,39 +1,25 @@
-@import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
-
-:root {
-    --textColor: white;
-    --font: 'Karla', sans-serif;
+@font-face {
+  font-family: Karla;
+  src: url("assets/fonts/karla-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
 }
 
 html {
-    /*FONT:*/   
-    font-family: var(--font);
-    color: var(--textColor);
-    font-size: 18px; 
-    font-weight: 400;
-
-    /*BACKGROUND:*/
-    background: url('/images/sky.svg');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    background-color: #000;
-    
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  font: 18px Karla, sans-serif;
+  color: white;
+  background: #000 url("images/sky.svg") no-repeat fixed 0 0 / cover;
+  text-align: center;
 }
 
 body {
-    margin: 10px auto; /*auto - center the linktree*/
+  margin: 10px auto;
+  width: fit-content;
 }
 
 img {
-  width: 100px;
-  height: 100px;
   display: block;
-  margin: 20px auto;
+  margin: 30px auto 20px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 30%;
@@ -41,32 +27,20 @@ img {
   border: 2px solid #e0e0e0;
 }
 
-#userName {
-    font-weight: 700; /*bold*/
-}
-
 #description {
-    margin: 20px auto;
+  margin: 20px auto;
 }
 
-main {
-    width: auto;
-    max-width: 500px;
-    margin: 15px auto;
-}
-
-/*LINKS*/
 a {
-    /*LINKS TEXT*/
-    color: var(--textColor);
-    text-decoration: none;
-    text-align: center;
+  color: inherit;
+  text-decoration: none;
+  border: 2px solid;
+  border-radius: 10px;
+  display: block;
+  margin: 10px;
+  padding: 10px;
+}
 
-    /*LINKS BORDER:*/
-    border: 2px solid var(--textColor);
-    border-radius: 10px;
-
-    display: block; /*each link takes a whole line*/
-    margin: 10px;
-    padding: 10px; 
+.icon {
+  margin-right: 0.25em;
 }

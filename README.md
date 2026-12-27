@@ -41,11 +41,18 @@ If you'd like to run this project on your local machine, a terminal and editor (
 
     After that you can open the project in your text editor of choice. I use Visual Studio Code and launch it from the command line. [Learn how here](https://code.visualstudio.com/docs/setup/mac).
 
-6. You can open the index.html file to run this project or use a live server extension like [this one](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
+6. Run a static server from the project directory. For example, with Python 3 installed, run
+
+    ```sh
+    python3 -m http.server 4173 --bind 127.0.0.1
+    ```
+
+    Open the [portfolio](http://127.0.0.1:4173/) or [links page](http://127.0.0.1:4173/links.html). Press Ctrl+C in the terminal to stop the server.
 
 ### Technologies
 
-* HTML
-* CSS
-* SCSS
-* JavaScript
+The two pages use HTML and CSS directly, with plain JavaScript for copying the email address and registering WebMCP tools. No package install or build step is needed. The browser handles scrolling, including the fixed navigation offset and reduced motion preference.
+
+- The layout adapts [Miniport by HTML5 UP](https://html5up.net/miniport) under [CC BY 3.0](LICENSE.txt).
+- The site serves Open Sans and Karla locally. The two small icon fonts contain just the ten glyphs used from Font Awesome Free 6.7.2. See [font licenses](assets/fonts/).
+- The portfolio loads the [local WebMCP polyfill](assets/js/webmcp-polyfill.js) only in supported secure contexts that lack the native API. Its [Apache 2.0 license](assets/js/webmcp-polyfill.LICENSE.txt) is included.
