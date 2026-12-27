@@ -15,12 +15,16 @@ html {
   --heading-gap: 3rem;
   --gutter: 25px;
   font-size: 13pt;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-padding-top: var(--nav-height);
 }
 
 body {
   margin: 0;
   padding-top: var(--nav-height);
+  background-color: #fff;
+  color: #000;
   font: 300 1rem/1.85rem "Open Sans", sans-serif;
 }
 
@@ -223,7 +227,7 @@ h3 {
   letter-spacing: -0.025em;
   text-shadow: -1px -1px 0.5px rgb(0 0 0 / 50%);
   background-color: #43b3e0;
-  background-image: url("images/bg.png"), linear-gradient(in srgb, transparent, rgb(0 0 0 / 20%));
+  background-image: url("images/bg.png"), linear-gradient(transparent, rgb(0 0 0 / 20%));
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 50%), inset 0 2px 1px rgb(255 255 255 / 75%);
 }
 
@@ -306,6 +310,7 @@ footer {
   }
 
   nav a:hover { background: transparent; }
+  nav a:focus-visible { outline-offset: -4px; }
   #top { padding-block: 3em; }
 
   .portrait {
