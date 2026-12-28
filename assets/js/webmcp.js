@@ -29,27 +29,20 @@ function registerTools(context) {
 
   const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
 
-  const SOCIAL_HOSTS = {
-    "x.com": "X",
-    "bsky.app": "Bluesky",
-    "github.com": "GitHub",
-    "linkedin.com": "LinkedIn",
-  };
-
   function getEmail() {
     return typeof window.getContactEmail === "function" ? window.getContactEmail() : "";
   }
 
   function getSocialLinks() {
-    return [...document.querySelectorAll("#top a[href^='http']")].map((a) => {
-      const host = new URL(a.href).hostname.replace(/^www\./, "");
-      return { network: SOCIAL_HOSTS[host] || host, url: a.href };
-    });
+    return [...document.querySelectorAll(".social a")].map((link) => ({
+      network: link.getAttribute("aria-label"),
+      url: link.href,
+    }));
   }
 
   function getProjects() {
-    return [...document.querySelectorAll("#projects article.box")].map((card) => {
-      const links = [...card.querySelectorAll("h4 a")];
+    return [...document.querySelectorAll("#projects article")].map((card) => {
+      const links = [...card.querySelectorAll(".project-links a")];
       const live = links.find((a) => text(a).toLowerCase() === "live");
       const repo = links.find((a) => text(a).toLowerCase() === "github");
       return {
@@ -59,7 +52,7 @@ function registerTools(context) {
         techStack: [...card.querySelectorAll(".project-icons img")].map((img) =>
           img.alt.replace(/\s+icon$/i, "")
         ),
-        screenshot: card.querySelector("a.image img")?.src ?? null,
+        screenshot: card.querySelector(".preview img")?.src ?? null,
       };
     });
   }
@@ -173,10 +166,7 @@ function registerTools(context) {
           throw new TypeError("section must be 'about' or 'projects'");
         }
         const id = section === "about" ? "top" : "projects";
-        const navHeight = document.getElementById("nav")?.offsetHeight ?? 0;
-        const top = document.getElementById(id).getBoundingClientRect().top + window.scrollY - navHeight;
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+        document.getElementById(id).scrollIntoView();
         return { section };
       },
     },
