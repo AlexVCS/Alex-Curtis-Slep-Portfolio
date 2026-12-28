@@ -1,4 +1,4 @@
-/* Ten glyphs subset from Font Awesome Free 6.7.2. See ../fonts/fa-license.txt. */
+/* Glyphs subset from Font Awesome Free 6.7.2. See ../fonts/fa-license.txt. */
 @font-face {
   font-family: "Portfolio Brands";
   src: url("../fonts/brands.woff2") format("woff2");
@@ -28,12 +28,11 @@
 .linkedin-in::before { content: "\f0e1"; }
 .linkedin::before { content: "\f08c"; }
 
-.envelope, .check, .file, .phone, .laptop {
+.envelope, .check, .file, .laptop {
   font-family: "Portfolio Solid";
 }
 
 .envelope::before { content: "\f199"; }
 .check::before { content: "\f00c"; }
 .file::before { content: "\f15b"; }
-.phone::before { content: "\f095"; }
 .laptop::before { content: "\f109"; }
