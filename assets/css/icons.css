@@ -16,12 +16,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.social .icon, .x {
-  font-size: 0.75em;
-  line-height: 0.08333em;
-  vertical-align: 0.125em;
-}
-
 .x::before { content: "\e61a"; }
 .bluesky::before { content: "\e671"; }
 .github::before { content: "\f09b"; }

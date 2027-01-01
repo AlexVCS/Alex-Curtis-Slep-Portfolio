@@ -9,13 +9,19 @@ function getContactEmail() {
 
 function showCopyResult(copied) {
   clearTimeout(hideMessageTimer);
-  successMessage.hidden = !copied;
-  failMessage.hidden = copied;
-  if (copied) {
-    hideMessageTimer = setTimeout(() => {
-      successMessage.hidden = true;
-    }, 2500);
-  }
+  // Hide both first so screen readers announce a repeated result again.
+  successMessage.hidden = true;
+  failMessage.hidden = true;
+  requestAnimationFrame(() => {
+    successMessage.hidden = !copied;
+    failMessage.hidden = copied;
+    clearTimeout(hideMessageTimer);
+    if (copied) {
+      hideMessageTimer = setTimeout(() => {
+        successMessage.hidden = true;
+      }, 2500);
+    }
+  });
 }
 
 async function copyEmail() {

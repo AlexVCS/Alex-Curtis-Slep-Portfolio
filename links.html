@@ -3,31 +3,50 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="text-scale" content="scale" />
     <title>Alex's Links</title>
+    <link rel="preload" href="assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/icons.css" />
     <link rel="stylesheet" href="links.css" />
   </head>
   <body>
-    <img src="images/headshot.webp" alt="Alex Curtis-Slep" width="100" height="100" />
-    <p><strong>Alex</strong></p>
-    <p id="description">Software Engineer</p>
-
     <main>
-      <a href="https://www.linkedin.com/in/alexcurtisslep/" target="_blank" rel="noopener">
-        <span class="icon linkedin" aria-hidden="true"></span> LinkedIn
-      </a>
-      <a href="https://github.com/alexvcs/" target="_blank" rel="noopener">
-        <span class="icon github" aria-hidden="true"></span> Github
-      </a>
-      <a href="https://drive.google.com/file/d/1aIQlUmKY_ZPXYKJInIOsd-i2YTi1XGmC/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="icon file" aria-hidden="true"></span> Resume
-      </a>
-      <a href="https://alexcurtisslep.com/" target="_blank" rel="noopener">
-        <span class="icon laptop" aria-hidden="true"></span> Portfolio
-      </a>
-      <a href="https://x.com/AlexCurtisSlep" target="_blank" rel="noopener">
-        <span class="icon x" aria-hidden="true"></span> X
-      </a>
+      <img
+        src="images/headshot.webp"
+        srcset="images/headshot-200.webp 200w, images/headshot-400.webp 400w"
+        sizes="100px"
+        alt="Alex Curtis-Slep" width="100" height="100" fetchpriority="high" />
+      <h1>Alex</h1>
+      <p>Software Engineer</p>
+
+      <ul role="list">
+        <li>
+          <a href="https://www.linkedin.com/in/alexcurtisslep/" target="_blank" rel="noopener">
+            <span class="icon linkedin" aria-hidden="true"></span> LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/alexvcs/" target="_blank" rel="noopener">
+            <span class="icon github" aria-hidden="true"></span> Github
+          </a>
+        </li>
+        <li>
+          <a href="https://drive.google.com/file/d/1aIQlUmKY_ZPXYKJInIOsd-i2YTi1XGmC/view?usp=sharing" target="_blank" rel="noopener">
+            <span class="icon file" aria-hidden="true"></span> Resume
+          </a>
+        </li>
+        <li>
+          <a href="https://alexcurtisslep.com/" target="_blank" rel="noopener">
+            <span class="icon laptop" aria-hidden="true"></span> Portfolio
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/AlexCurtisSlep" target="_blank" rel="noopener">
+            <span class="icon x" aria-hidden="true"></span> X
+          </a>
+        </li>
+      </ul>
     </main>
   </body>
 </html>

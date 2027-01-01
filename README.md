@@ -53,6 +53,15 @@ If you'd like to run this project on your local machine, a terminal and editor (
 
 The two pages use HTML and CSS directly, with plain JavaScript for copying the email address and registering WebMCP tools. No package install or build step is needed. The browser handles scrolling, including the fixed navigation offset and reduced motion preference.
 
+The site follows Google Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance):
+
+- The portfolio follows the visitor's light or dark setting. Its colors are custom properties at the top of [main.css](assets/css/main.css).
+- Text sizes use `rem` and `em`, so the browser's text size setting applies.
+- Photos and screenshots have smaller copies in `images/` with the width in the file name, such as `headshot-400.webp`. When you replace an image, replace those copies too.
+- [_headers](_headers) sets the security headers on Netlify. Its content security policy only allows files from this site, so add any outside script, style, font or image source there.
+
+Other details:
+
 - The layout adapts [Miniport by HTML5 UP](https://html5up.net/miniport) under [CC BY 3.0](LICENSE.txt).
 - The site serves Open Sans and Karla locally. The two small icon fonts contain only the glyphs used from Font Awesome Free 6.7.2. See [font licenses](assets/fonts/).
 - The portfolio loads the [local WebMCP polyfill](assets/js/webmcp-polyfill.js) only in supported secure contexts that lack the native API. Its [Apache 2.0 license](assets/js/webmcp-polyfill.LICENSE.txt) is included.

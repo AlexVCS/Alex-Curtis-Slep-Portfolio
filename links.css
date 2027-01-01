@@ -6,15 +6,18 @@
 }
 
 html {
-  font: 18px Karla, sans-serif;
+  color-scheme: dark;
   color: white;
   background: #000 url("images/sky.svg") no-repeat fixed 0 0 / cover;
-  text-align: center;
 }
 
 body {
   margin: 10px auto;
   width: fit-content;
+  font: 1.125rem Karla, sans-serif;
+  /* Karla's x-height, so fallback text takes up the same space. */
+  font-size-adjust: 0.478;
+  text-align: center;
 }
 
 img {
@@ -27,8 +30,19 @@ img {
   border: 2px solid #e0e0e0;
 }
 
-#description {
+h1 {
+  margin: 1em;
+  font-size: 1em;
+}
+
+p {
   margin: 20px auto;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 a {
@@ -41,6 +55,17 @@ a {
   padding: 10px;
 }
 
+:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
 .icon {
-  margin-right: 0.25em;
+  margin-inline-end: 0.25em;
+}
+
+.x {
+  font-size: 0.75em;
+  line-height: 0.08333em;
+  vertical-align: 0.125em;
 }

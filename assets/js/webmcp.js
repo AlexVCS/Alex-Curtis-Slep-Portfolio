@@ -61,12 +61,30 @@ function registerTools(context) {
     return document.querySelector("a.resume")?.href ?? null;
   }
 
+  // A thrown message never reaches the agent, so tools return { error } instead.
+  const errorSchema = {
+    type: "object",
+    properties: { error: { type: "string" } },
+    required: ["error"],
+  };
+  const projectSchema = {
+    type: "object",
+    properties: {
+      name: { type: "string" },
+      liveUrl: { type: ["string", "null"] },
+      githubUrl: { type: ["string", "null"] },
+      techStack: { type: "array", items: { type: "string" } },
+      screenshot: { type: ["string", "null"] },
+    },
+    required: ["name", "liveUrl", "githubUrl", "techStack", "screenshot"],
+  };
+
   const tools = [
     {
       name: "get_profile",
       title: "Get profile",
       description:
-        "Get Alex Curtis-Slep's profile: name, role, summary, highlighted skills, contact email, social profile URLs and résumé URL.",
+        "Get Alex Curtis-Slep's profile. Use to learn who Alex is, what they work with and how to reach them.",
       annotations: { readOnlyHint: true },
       execute() {
         const intro = document.querySelector("#top p");
@@ -87,12 +105,20 @@ function registerTools(context) {
       name: "list_projects",
       title: "List projects",
       description:
-        "List portfolio projects with name, live URL, GitHub URL and tech stack. Optionally filter by a technology (case-insensitive, e.g. 'React').",
+        "List Alex's portfolio projects. Use to see what Alex has built, or built with a given technology.",
       inputSchema: {
         type: "object",
         properties: {
-          tech: { type: "string", description: "Only return projects using this technology." },
+          tech: {
+            type: "string",
+            description: "Only return projects using this technology, e.g. 'React'. Case-insensitive.",
+          },
         },
+      },
+      outputSchema: {
+        type: "object",
+        properties: { projects: { type: "array", items: projectSchema } },
+        required: ["projects"],
       },
       annotations: { readOnlyHint: true },
       execute({ tech } = {}) {
@@ -109,25 +135,34 @@ function registerTools(context) {
     {
       name: "get_project",
       title: "Get project details",
-      description: "Get one project's details by name (case-insensitive, partial match allowed).",
+      description: "Get the details of one portfolio project.",
       inputSchema: {
         type: "object",
-        properties: { name: { type: "string", description: "Project name, e.g. 'NBA Draft Hub'." } },
+        properties: {
+          name: {
+            type: "string",
+            description: "Full or partial project name, e.g. 'NBA Draft Hub'. Case-insensitive.",
+          },
+        },
         required: ["name"],
       },
+      outputSchema: { anyOf: [projectSchema, errorSchema] },
       annotations: { readOnlyHint: true },
       execute({ name } = {}) {
-        if (typeof name !== "string" || !name.trim()) throw new TypeError("name is required");
+        if (typeof name !== "string" || !name.trim()) return { error: "name is required" };
         const needle = name.trim().toLowerCase();
-        const project = getProjects().find((p) => p.name.toLowerCase().includes(needle));
-        if (!project) throw new Error(`No project matching "${name}"`);
-        return project;
+        const projects = getProjects();
+        return (
+          projects.find((p) => p.name.toLowerCase().includes(needle)) ?? {
+            error: `No project matching "${name}". Available: ${projects.map((p) => p.name).join(", ")}.`,
+          }
+        );
       },
     },
     {
       name: "get_contact",
       title: "Get contact details",
-      description: "Get the contact email address, social profile URLs and résumé URL.",
+      description: "Get the ways to contact Alex. Use when the user wants to reach out or see their résumé.",
       annotations: { readOnlyHint: true },
       execute() {
         return { email: getEmail(), socialLinks: getSocialLinks(), resumeUrl: getResumeUrl() };
@@ -139,7 +174,7 @@ function registerTools(context) {
       description:
         "Try to copy the contact email to the user's clipboard (same as clicking the envelope icon). Browsers often block clipboard writes that don't come from a real click; if copied is false, give the user the returned email address directly.",
       async execute() {
-        if (typeof window.copyEmail !== "function") throw new Error("copyEmail is unavailable");
+        if (typeof window.copyEmail !== "function") return { error: "Copying is unavailable on this page." };
         const email = getEmail();
         const copied = await window.copyEmail();
         if (!copied) {
@@ -155,15 +190,17 @@ function registerTools(context) {
     {
       name: "go_to_section",
       title: "Go to section",
-      description: "Scroll the page to a section: 'about' or 'projects'.",
+      description: "Scroll the page to one of its sections.",
       inputSchema: {
         type: "object",
-        properties: { section: { type: "string", enum: ["about", "projects"] } },
+        properties: {
+          section: { type: "string", enum: ["about", "projects"], description: "Section to show." },
+        },
         required: ["section"],
       },
       execute({ section } = {}) {
         if (section !== "about" && section !== "projects") {
-          throw new TypeError("section must be 'about' or 'projects'");
+          return { error: "section must be 'about' or 'projects'" };
         }
         const id = section === "about" ? "top" : "projects";
         document.getElementById(id).scrollIntoView();
