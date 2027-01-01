@@ -296,7 +296,14 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 0.5em;
+  min-height: 40px;
+}
+
+/* The dark logos are trimmed to their artwork, so they need more room. */
+@media (prefers-color-scheme: dark) {
+  .project-icons { gap: 0.8em; }
 }
 
 .project-icons img {
@@ -339,20 +346,8 @@ footer {
   text-align: center;
 }
 
-/* Some logos are dark, so they keep a light tray. */
-@media (prefers-color-scheme: dark) {
-  .project-icons {
-    width: fit-content;
-    margin-inline: auto;
-    padding: 0.4em 0.7em;
-    border-radius: 8px;
-    background: #e8e8e8;
-  }
-}
-
 @media (forced-colors: active) {
   article, .resume { border: 1px solid; }
-  .project-icons { forced-color-adjust: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

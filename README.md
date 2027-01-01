@@ -57,6 +57,7 @@ The site follows Google Chrome's [Modern Web Guidance](https://github.com/Google
 
 - The portfolio follows the visitor's light or dark setting. Its colors are custom properties at the top of [main.css](assets/css/main.css).
 - Text sizes use `rem` and `em`, so the browser's text size setting applies.
+- Logos with dark parts have a copy for dark mode, such as `react-dark.svg`. `index.html` picks it with `<picture>`.
 - Photos and screenshots have smaller copies in `images/` with the width in the file name, such as `headshot-400.webp`. When you replace an image, replace those copies too.
 - [_headers](_headers) sets the security headers on Netlify. Its content security policy only allows files from this site, so add any outside script, style, font or image source there.
 
