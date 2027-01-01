@@ -79,12 +79,36 @@ function registerTools(context) {
     required: ["name", "liveUrl", "githubUrl", "techStack", "screenshot"],
   };
 
+  const contactProperties = {
+    email: { type: "string" },
+    socialLinks: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { network: { type: "string" }, url: { type: "string" } },
+        required: ["network", "url"],
+      },
+    },
+    resumeUrl: { type: ["string", "null"] },
+  };
+
   const tools = [
     {
       name: "get_profile",
       title: "Get profile",
       description:
         "Get Alex Curtis-Slep's profile. Use to learn who Alex is, what they work with and how to reach them.",
+      outputSchema: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          role: { type: "string" },
+          summary: { type: "string" },
+          skills: { type: "array", items: { type: "string" } },
+          ...contactProperties,
+        },
+        required: ["name", "role", "summary", "skills", "email", "socialLinks", "resumeUrl"],
+      },
       annotations: { readOnlyHint: true },
       execute() {
         const intro = document.querySelector("#top p");
@@ -116,14 +140,20 @@ function registerTools(context) {
         },
       },
       outputSchema: {
-        type: "object",
-        properties: { projects: { type: "array", items: projectSchema } },
-        required: ["projects"],
+        anyOf: [
+          {
+            type: "object",
+            properties: { projects: { type: "array", items: projectSchema } },
+            required: ["projects"],
+          },
+          errorSchema,
+        ],
       },
       annotations: { readOnlyHint: true },
       execute({ tech } = {}) {
+        if (tech !== undefined && typeof tech !== "string") return { error: "tech must be a string" };
         let projects = getProjects();
-        if (typeof tech === "string" && tech.trim()) {
+        if (tech?.trim()) {
           const needle = tech.trim().toLowerCase();
           projects = projects.filter((p) =>
             p.techStack.some((t) => t.toLowerCase().includes(needle))
@@ -163,6 +193,11 @@ function registerTools(context) {
       name: "get_contact",
       title: "Get contact details",
       description: "Get the ways to contact Alex. Use when the user wants to reach out or see their résumé.",
+      outputSchema: {
+        type: "object",
+        properties: contactProperties,
+        required: ["email", "socialLinks", "resumeUrl"],
+      },
       annotations: { readOnlyHint: true },
       execute() {
         return { email: getEmail(), socialLinks: getSocialLinks(), resumeUrl: getResumeUrl() };
@@ -172,7 +207,7 @@ function registerTools(context) {
       name: "copy_email",
       title: "Copy email",
       description:
-        "Try to copy the contact email to the user's clipboard (same as clicking the envelope icon). Browsers often block clipboard writes that don't come from a real click; if copied is false, give the user the returned email address directly.",
+        "Try to copy the contact email to the user's clipboard (same as clicking the envelope icon). Browsers often block clipboard writes that don't come from a real click; if it fails, give the user the email address directly.",
       async execute() {
         if (typeof window.copyEmail !== "function") return { error: "Copying is unavailable on this page." };
         const email = getEmail();

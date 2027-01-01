@@ -8,7 +8,7 @@
 html {
   color-scheme: dark;
   color: white;
-  background: #000 url("images/sky.svg") no-repeat fixed 0 0 / cover;
+  background: #000 url("images/sky.webp") no-repeat fixed 0 0 / cover;
 }
 
 body {
@@ -68,4 +68,8 @@ a {
   font-size: 0.75em;
   line-height: 0.08333em;
   vertical-align: 0.125em;
+}
+
+@media (forced-colors: active) {
+  html { background: Canvas; }
 }

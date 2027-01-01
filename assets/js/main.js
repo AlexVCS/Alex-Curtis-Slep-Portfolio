@@ -1,6 +1,8 @@
 const successMessage = document.getElementById("success-msg");
 const failMessage = document.getElementById("copy-fail-msg");
+const repeatMark = document.createTextNode("");
 let hideMessageTimer;
+let lastResult;
 
 // Shared by the contact button and the WebMCP tools.
 function getContactEmail() {
@@ -9,9 +11,13 @@ function getContactEmail() {
 
 function showCopyResult(copied) {
   clearTimeout(hideMessageTimer);
-  // Hide both first so screen readers announce a repeated result again.
   successMessage.hidden = true;
   failMessage.hidden = true;
+  // VoiceOver skips a message that matches the last one, so every other
+  // repeat ends in a no-break space.
+  repeatMark.data = copied === lastResult && !repeatMark.data ? "\u00A0" : "";
+  lastResult = copied;
+  (copied ? successMessage : failMessage).append(repeatMark);
   requestAnimationFrame(() => {
     successMessage.hidden = !copied;
     failMessage.hidden = copied;
@@ -38,4 +44,10 @@ async function copyEmail() {
   return true;
 }
 
-document.querySelector(".copy-email").addEventListener("click", copyEmail);
+document.querySelector(".copy-email").addEventListener("click", async () => {
+  await copyEmail();
+  // On short screens the message can land below the fold.
+  requestAnimationFrame(() => {
+    successMessage.parentElement.scrollIntoView({ block: "nearest", behavior: "instant" });
+  });
+});

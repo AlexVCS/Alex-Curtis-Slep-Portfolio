@@ -47,12 +47,11 @@
   box-sizing: border-box;
 }
 
-/* Percentages keep the browser's text size setting working. */
+/* The font size is set on body, because setting it here can stop text scaling. */
 html {
-  --nav-height: 3.5rem;
-  --heading-gap: 3rem;
+  --nav-height: 3.792rem;
+  --heading-gap: 3.25rem;
   --gutter: 25px;
-  font-size: 108.333%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: var(--nav-height);
@@ -63,7 +62,7 @@ body {
   padding-top: var(--nav-height);
   background-color: var(--page);
   color: var(--text);
-  font: 300 1rem/1.85 "Open Sans", sans-serif;
+  font: 300 1.0833rem/1.85 "Open Sans", sans-serif;
   /* Open Sans's x-height, so fallback text takes up the same space. */
   font-size-adjust: 0.535;
   overflow-wrap: break-word;
@@ -101,7 +100,7 @@ nav {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1;
-  height: var(--nav-height);
+  min-height: var(--nav-height);
   line-height: var(--nav-height);
   text-align: center;
   background: #282828;
@@ -174,10 +173,13 @@ h1 {
   line-height: 1.1;
 }
 
-/* Keeps the name on one line when it fits. */
 h1 strong {
-  display: inline-block;
   font-weight: 700;
+}
+
+/* Keeps the name on one line when it fits. */
+.name {
+  display: inline-block;
 }
 
 .intro p {
@@ -214,15 +216,21 @@ h1 strong {
   cursor: pointer;
 }
 
+/* Copying needs JavaScript. Without it, the page shows the address instead. */
+@media (scripting: none) {
+  .social li:has(.copy-email) { display: none; }
+}
+
 .social a:hover .github { color: var(--github); }
 .social a:hover .linkedin-in { color: var(--linkedin); }
 .copy-email:hover { color: var(--email); }
 
 /* Sits in the section's padding, so showing a message doesn't move the page. */
 [role="status"] {
-  font-size: 1.154rem;
+  font-size: 1.25rem;
   min-height: 1lh;
   margin-block: 0.4em -1lh;
+  scroll-margin-block: 0.5em;
 }
 
 #success-msg { color: var(--success); }
@@ -347,7 +355,9 @@ footer {
 }
 
 @media (forced-colors: active) {
+  nav { border-bottom: 1px solid; }
   article, .resume { border: 1px solid; }
+  #projects, .resume { background-image: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -357,14 +367,15 @@ footer {
 
 @media (max-width: 80em) {
   html {
-    font-size: 91.667%;
-    --heading-gap: 4rem;
+    --nav-height: 3.208rem;
+    --heading-gap: 3.667rem;
   }
+
+  body { font-size: 0.91667rem; }
 
   .container { width: 960px; }
   #top { padding-block: 8em; }
   #projects { padding-block: 5em; }
-  [role="status"] { font-size: 1.364rem; }
 
   .intro {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -387,7 +398,13 @@ footer {
 
   .intro { grid-template-columns: 100%; }
   .bio, .portrait { grid-column: auto; }
-  .portrait { margin-bottom: calc(32px + 2em); }
+
+  /* The box grows with the photo, so large text never overlaps it. */
+  .portrait {
+    height: auto;
+    margin-bottom: -1.2em;
+  }
+
   .social { justify-content: center; }
   article { width: calc((100% - var(--gutter)) / 2); }
 }
@@ -398,13 +415,15 @@ footer {
 
 @media (max-width: 46em) {
   html {
-    font-size: 83.333%;
-    --nav-height: 3.3rem;
-    --heading-gap: 2rem;
+    --nav-height: 2.75rem;
+    --heading-gap: 1.667rem;
     --gutter: 15px;
   }
 
-  body { line-height: 1.75; }
+  body {
+    font-size: 0.83333rem;
+    line-height: 1.75;
+  }
 
   nav a {
     line-height: inherit;
@@ -415,12 +434,10 @@ footer {
   nav a:hover { background: transparent; }
   nav a:focus-visible { outline-offset: -4px; }
   #top { padding-block: 3em; }
-  [role="status"] { font-size: 1.5rem; }
 
   .portrait {
     width: min(100%, 15em);
-    height: 15em;
-    margin-bottom: 32px;
+    margin-bottom: -1em;
   }
 
   h1 {
