@@ -402,7 +402,7 @@ footer {
   /* The box grows with the photo, so large text never overlaps it. */
   .portrait {
     height: auto;
-    margin-bottom: -1.2em;
+    margin-bottom: calc(-0.8 * var(--gutter));
   }
 
   .social { justify-content: center; }
@@ -435,10 +435,7 @@ footer {
   nav a:focus-visible { outline-offset: -4px; }
   #top { padding-block: 3em; }
 
-  .portrait {
-    width: min(100%, 15em);
-    margin-bottom: -1em;
-  }
+  .portrait { width: min(100%, 15em); }
 
   h1 {
     margin: 0.35em 0 var(--heading-gap);
