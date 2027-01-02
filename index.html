@@ -4,6 +4,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
     <title>Alex Curtis-Slep's Portfolio</title>
     <meta name="description" content="Full-stack developer specializing in high-performance web apps and user-centered design. Browse my portfolio and recent work." />
     <meta name="twitter:title" content="Alex Curtis-Slep | Software Engineer" />
@@ -13,6 +15,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alexcurtisslep.com/" />
     <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href="assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/icons.css" />
     <link rel="stylesheet" href="assets/css/main.css" />
     <script defer src="assets/js/main.js"></script>
@@ -25,100 +28,152 @@
     </nav>
 
     <main>
-      <section id="top" aria-labelledby="greeting">
+      <section id="top">
         <div class="container intro">
           <div class="portrait">
-            <img src="images/headshot.webp" width="800" height="1200" fetchpriority="high" alt="Alex Curtis-Slep headshot" />
+            <img
+              src="images/headshot.webp"
+              srcset="images/headshot-400.webp 400w, images/headshot-600.webp 600w, images/headshot.webp 800w"
+              sizes="(max-width: 46em) 12.5em, (max-width: 61.25em) 22em, (max-width: 80em) 19em, 22em"
+              width="800" height="1200" fetchpriority="high" alt="Alex Curtis-Slep headshot" />
           </div>
           <div class="bio">
-            <h1 id="greeting">Bonjour! I'm <strong>Alex Curtis-Slep</strong>.</h1>
+            <h1><span lang="fr">Bonjour!</span> I'm <span class="name"><strong>Alex Curtis-Slep</strong>.</span></h1>
             <p>
               I'm a <strong>software engineer</strong> who leverages
               <strong>React</strong>, <strong>TypeScript</strong>,<br class="wide-break" />
               <strong>Codex</strong>, <strong>Claude Code</strong>,
               and more to create amazing apps.
             </p>
-            <span class="social">
-              <a href="https://x.com/AlexCurtisSlep" target="_blank" rel="noopener" aria-label="X"><span class="icon x" aria-hidden="true"></span></a>
-              <a href="https://bsky.app/profile/alexcurtisslep.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky"><span class="icon bluesky" aria-hidden="true"></span></a>
-              <a href="https://github.com/alexvcs" target="_blank" rel="noopener" aria-label="GitHub"><span class="icon github" aria-hidden="true"></span></a>
-              <a href="https://www.linkedin.com/in/alexcurtisslep/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon linkedin-in" aria-hidden="true"></span></a>
-              <button type="button" class="copy-email" aria-label="Copy email">
-                <span class="icon envelope" aria-hidden="true"></span>
-              </button>
-            </span>
+            <ul class="social" role="list">
+              <li><a href="https://x.com/AlexCurtisSlep" target="_blank" rel="noopener" aria-label="X"><span class="icon x" aria-hidden="true"></span></a></li>
+              <li><a href="https://bsky.app/profile/alexcurtisslep.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky"><span class="icon bluesky" aria-hidden="true"></span></a></li>
+              <li><a href="https://github.com/alexvcs" target="_blank" rel="noopener" aria-label="GitHub"><span class="icon github" aria-hidden="true"></span></a></li>
+              <li><a href="https://www.linkedin.com/in/alexcurtisslep/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon linkedin-in" aria-hidden="true"></span></a></li>
+              <li>
+                <button type="button" class="copy-email" aria-label="Copy email">
+                  <span class="icon envelope" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+            <noscript><p>Email: dev [at] alexcurtisslep.com</p></noscript>
             <div role="status">
               <div id="success-msg" hidden>
                 <span class="icon check" aria-hidden="true"></span>
-                Email successfully copied
-              </div>
+                Email successfully copied</div>
               <div id="copy-fail-msg" hidden>
-                Couldn't copy. Email: <span class="email-text"></span>
-              </div>
+                Couldn't copy. Email: <span class="email-text"></span></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="projects" aria-labelledby="projects-title">
+      <section id="projects">
         <div class="container">
-          <h2 id="projects-title">PROJECTS</h2>
+          <h2>Projects</h2>
           <div class="cards">
             <article>
               <a class="preview" href="https://mango-entertainment.vercel.app/" target="_blank" rel="noopener">
-                <img src="images/mango-ent.webp" alt="Mango entertainment screenshot" width="800" height="1732" loading="lazy" />
+                <img
+                  src="images/mango-ent.webp"
+                  srcset="images/mango-ent-400.webp 400w, images/mango-ent-600.webp 600w, images/mango-ent.webp 800w"
+                  sizes="auto, (max-width: 46em) min(100vw - 30px, 26.7em), (max-width: 61.25em) 50vw, (max-width: 80em) 19em, 24em"
+                  width="800" height="1732" loading="lazy" alt="Mango Entertainment live site" />
               </a>
               <div class="details">
                 <h3>Mango Entertainment</h3>
                 <p class="project-links">
                   <a href="https://mango-entertainment.vercel.app/" target="_blank" rel="noopener" aria-label="Mango Entertainment live site">Live</a>
-                  |
+                  <span aria-hidden="true">|</span>
                   <a href="https://github.com/Mango-Entertainment/mango-entertainment" target="_blank" rel="noopener" aria-label="Mango Entertainment on GitHub">GitHub</a>
                 </p>
-                <p class="project-icons">
-                  <img src="images/tanstack-start.svg" alt="TanStack Start icon" width="40" height="40" loading="lazy" />
-                  <img src="images/icons8-react.svg" alt="React icon" width="40" height="40" loading="lazy" />
-                  <img src="images/icons8-typescript.svg" alt="TypeScript icon" width="40" height="40" loading="lazy" />
-                  <img src="images/icons8-postgresql.svg" alt="PostgreSQL icon" width="40" height="40" loading="lazy" />
-                </p>
+                <ul class="project-icons" role="list">
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/tanstack-start.svg" width="32" height="32" />
+                      <img src="images/tanstack-start.svg" alt="TanStack Start" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/react-dark.svg" width="40" height="40" />
+                      <img src="images/icons8-react.svg" alt="React" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                  <li><img src="images/icons8-typescript.svg" alt="TypeScript" width="40" height="40" loading="lazy" /></li>
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/postgresql-dark.svg" width="37" height="37" />
+                      <img src="images/icons8-postgresql.svg" alt="PostgreSQL" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                </ul>
               </div>
             </article>
 
             <article>
               <a class="preview" href="https://nbadrafthub25.netlify.app/" target="_blank" rel="noopener">
-                <img src="images/draft-hub.webp" alt="NBA Draft hub screenshot" width="800" height="1732" loading="lazy" />
+                <img
+                  src="images/draft-hub.webp"
+                  srcset="images/draft-hub-400.webp 400w, images/draft-hub-600.webp 600w, images/draft-hub.webp 800w"
+                  sizes="auto, (max-width: 46em) min(100vw - 30px, 26.7em), (max-width: 61.25em) 50vw, (max-width: 80em) 19em, 24em"
+                  width="800" height="1732" loading="lazy" alt="NBA Draft Hub live site" />
               </a>
               <div class="details">
                 <h3>NBA Draft Hub</h3>
                 <p class="project-links">
                   <a href="https://nbadrafthub25.netlify.app/" target="_blank" rel="noopener" aria-label="NBA Draft Hub live site">Live</a>
-                  |
+                  <span aria-hidden="true">|</span>
                   <a href="https://github.com/AlexVCS/draft-hub" target="_blank" rel="noopener" aria-label="NBA Draft Hub on GitHub">GitHub</a>
                 </p>
-                <p class="project-icons">
-                  <img src="images/icons8-react.svg" alt="React icon" width="40" height="40" loading="lazy" />
-                  <img src="images/icons8-typescript.svg" alt="TypeScript icon" width="40" height="40" loading="lazy" />
-                  <img src="images/MaterialUI-Dark.svg" alt="Material UI icon" width="40" height="40" loading="lazy" />
-                </p>
+                <ul class="project-icons" role="list">
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/react-dark.svg" width="40" height="40" />
+                      <img src="images/icons8-react.svg" alt="React" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                  <li><img src="images/icons8-typescript.svg" alt="TypeScript" width="40" height="40" loading="lazy" /></li>
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/material-ui-dark.svg" width="39" height="29" />
+                      <img src="images/MaterialUI-Dark.svg" alt="Material UI" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                </ul>
               </div>
             </article>
 
             <article>
               <a class="preview" href="https://main--mango-grammerjam-p3c.netlify.app/" target="_blank" rel="noopener">
-                <img src="images/ccard-2.webp" alt="Credit card form screenshot" width="800" height="1732" loading="lazy" />
+                <img
+                  src="images/ccard-2.webp"
+                  srcset="images/ccard-2-400.webp 400w, images/ccard-2-600.webp 600w, images/ccard-2.webp 800w"
+                  sizes="auto, (max-width: 46em) min(100vw - 30px, 26.7em), (max-width: 61.25em) 50vw, (max-width: 80em) 19em, 24em"
+                  width="800" height="1732" loading="lazy" alt="Credit Card App live site" />
               </a>
               <div class="details">
                 <h3>Credit Card App</h3>
                 <p class="project-links">
                   <a href="https://main--mango-grammerjam-p3c.netlify.app/" target="_blank" rel="noopener" aria-label="Credit Card App live site">Live</a>
-                  |
+                  <span aria-hidden="true">|</span>
                   <a href="https://github.com/Mango-Entertainment/project3D/tree/cb463d22daaa66ffac2b1da8d565a0c0e4eca405" target="_blank" rel="noopener" aria-label="Credit Card App on GitHub">GitHub</a>
                 </p>
-                <p class="project-icons">
-                  <img src="images/icons8-react.svg" alt="React icon" width="40" height="40" loading="lazy" />
-                  <img src="images/icons8-css3.svg" alt="CSS3 icon" width="40" height="40" loading="lazy" />
-                  <img src="images/icons8-nodejs.svg" alt="Node.js icon" width="40" height="40" loading="lazy" />
-                </p>
+                <ul class="project-icons" role="list">
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/react-dark.svg" width="40" height="40" />
+                      <img src="images/icons8-react.svg" alt="React" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                  <li><img src="images/icons8-css3.svg" alt="CSS3" width="40" height="40" loading="lazy" /></li>
+                  <li>
+                    <picture>
+                      <source media="(prefers-color-scheme: dark)" srcset="images/nodejs-dark.svg" width="53" height="31" />
+                      <img src="images/icons8-nodejs.svg" alt="Node.js" width="40" height="40" loading="lazy" />
+                    </picture>
+                  </li>
+                </ul>
               </div>
             </article>
           </div>
